@@ -6,7 +6,7 @@ pipeline {
 
         stage('Git Checkout') {
             steps {
-                git branch: 'master',
+                git branch: 'main',
                 url: 'https://github.com/Uday-63/Flipkart-Management-System.git'
             }
         }
