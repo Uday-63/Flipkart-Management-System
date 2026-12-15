@@ -19,7 +19,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t flipkart-app .'
+                sh 'docker build -t flipkart-app:latest .'
             }
         }
 
@@ -32,10 +32,25 @@ pipeline {
                     docker run -d \
                     --name flipkart-container \
                     -p 8081:8080 \
-                    flipkart-app
+                    flipkart-app:latest
                 '''
             }
         }
+
+        stage('Verify') {
+            steps {
+                sh 'docker ps'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Application deployed successfully!'
+        }
+
+        failure {
+            echo 'Deployment failed. Check console output.'
+        }
     }
 }
-
